@@ -1,7 +1,7 @@
 
-# 🧾 Vendor Performance Analysis – Retail Inventory & Sales
+# 🧾 Marketing Campaign Analysis - A/B Testing and Regression Analysis 
 
-_Analyzing vendor efficiency and profitability to support strategic purchasing and inventory decisions using SQL, Python, and Power BI._
+_Analyzing marketing campaign data of two advertising platforms using python._
 
 ---
 
@@ -60,82 +60,65 @@ Marketing_Campaign_Analyis_AB_Testing_RegressionAnalysis/
 ---
 <h2><a class="anchor" id="data-cleaning--preparation"></a>Data Cleaning & Preparation</h2>
 
-- Removed transactions with:
-  - Gross Profit ≤ 0
-  - Profit Margin ≤ 0
-  - Sales Quantity = 0
-- Created summary tables with vendor-level metrics
-- Converted data types, handled outliers, merged lookup tables
+- Converted data types of the columns into proper format required for further analysis.
+- Created category columns based on the number of conversions per day.
+- Created dataframes with sorting columns important for further Hypothesis Testing and Regression Analysis.
 
 ---
 <h2><a class="anchor" id="exploratory-data-analysis-eda"></a>Exploratory Data Analysis (EDA)</h2>
 
-**Negative or Zero Values Detected:**
-- Gross Profit: Min -52,002.78 (loss-making sales)
-- Profit Margin: Min -∞ (sales at zero or below cost)
-- Unsold Inventory: Indicating slow-moving stock
+**Comparing Campaign Performance:**
+- The histograms of the clicks and conversions of Instagram Ads showed us  that the data is distributed somewhat similar to normal distribution with no outliers .
+- The histograms of the clicks and conversions of Google Ads showed us  that the data is distributed in multiple peak formation with no outliers .
 
-**Outliers Identified:**
-- High Freight Costs (up to 257K)
-- Large Purchase/Actual Prices
+**Categorization of the days based on number of conversions per day:**
+- Instagram Ads have more number of days in higher conversions category than Google Ads. In-fact there are no days in '11-15' and 'more than 15' conversions category for Google Ads which indicates a need to review the strategies and what external factors are causing such numbers .
+- We can see that Google Ads have more days in the low conversion category of 'less than 6 ' and '6-10'.
+- The overall number of conversions are also more in Instagram Ads than Google Ads.
 
 **Correlation Analysis:**
-- Weak between Purchase Price & Profit
-- Strong between Purchase Qty & Sales Qty (0.999)
-- Negative between Profit Margin & Sales Price (-0.179)
+- The correlation coefficient between Instagram Ad Clicks correlation and Instagram Ad Conversion is 0.833 which shows they are highly correlated and this correlation is used in regression analysis as well .
 
 ---
 <h2><a class="anchor" id="research-questions--key-findings"></a>Research Questions & Key Findings</h2>
 
-1. **Brands for Promotions**: 198 brands with low sales but high profit margins
-2. **Top Vendors**: Top 10 vendors = 65.69% of purchases → risk of over-reliance
-3. **Bulk Purchasing Impact**: 72% cost savings per unit in large orders
-4. **Inventory Turnover**: $2.71M worth of unsold inventory
-5. **Vendor Profitability**:
-   - High Vendors: Mean Margin = 31.17%
-   - Low Vendors: Mean Margin = 41.55%
-6. **Hypothesis Testing**: Statistically significant difference in profit margins → distinct vendor strategies
+### **Hypothesis Testing:** <br>
+- **Null Hypothesis (H0)** : There is no difference in the number of conversions between Instagram Ads and Google Ads , or the number of conversions from Google Ads are more than the number of conversions from Instagram .<br>
+**H0 : μ_InstagramAds <= μ_GoogleAds** <br>
+- **Alternate Hypothesis(H1)** : The number of conversions from Instagram is more than the number of conversions from Google Ads . <br>
+**H1 : μ_InstagramAds > μ_GoogleAds**<br>
+- **Results from Hypothesis Testing** <br>
+1. The Mean number of conversions from Instagram Ads is 11.73 which is substantially higher than the mean number of conversions from Google Ads which is 5.97 . This suggests on average Instagram Advertising is more effective than Google Advertising.<br>
+2. T-statistics (58.55) is a measure of difference between means of the two groups relative to the variation within the groups . Larger T_statistics shows greater difference between two groups.<br>
+3. P-Value (0.0) shows it is smaller than the decided significance level indicating strong evidence against null hypothesis.
+Instagram Advertising appears to be more effective in generating conversion/sales than Google Ads .<br>
 
----
-<h2><a class="anchor" id="dashboard"></a>Dashboard</h2>
+### **Regression Analysis:**
 
-- Power BI Dashboard shows:
-  - Vendor-wise Sales and Margins
-  - Inventory Turnover
-  - Bulk Purchase Savings
-  - Performance Heatmaps
-
-![Vendor Performance Dashboard](dashboard_image/VendorPerformanceAnalysisDashboard.jpg)
+1. Regression model was created using Instagram Ad Clicks as independent columnn and Instagram Ad Conversions as dependent column .
+2. Results from Regression Model creation : <br>
+   Accuracy (R2 score) = 69.44 % <br>
+   Mean Squared Error =  2.41 
+3. From  the model some values were predicted , example : <br>
+   - For 50 Clicks , Expected Conversions : 12.89
+   - For 90 Clicks , Expected Conversions : 20.88
 
 ---
 <h2><a class="anchor" id="how-to-run-this-project"></a>How to Run This Project</h2>
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/vendor-performance-analysis.git
+git clone https://github.com/gauravvaj/Marketing_Campaign_Analysis_A-B_Testing_RegressionAnalysis
 ```
-2. Load the CSVs and ingest into database:
-```bash
-python scripts/ingestion_db.py
-```
-3. Create vendor summary table:
-```bash
-python scripts/get_vendor_summary.py
-```
-4. Open and run notebooks:
-   - `VendorPerformanceAnalysis_EDA.ipynb`
-   - `VendorPerformanceAnalysis_FinalAnalysis.ipynb`
-5. Open Power BI Dashboard:
-   - `VendorPerformanceAnalysis_Dashboard.pbix`
+2. Open and run notebooks:
+   - `A_BTesting_and_RegressionAnalysis_MarketingCampaign.ipynb`
+3. Open Report PDF for fully understanding the project:
+   - `MarketingCampaignAnalysis_A_BTesting_RegressionAnalysis_FinalReport.pdf`
 
 ---
 <h2><a class="anchor" id="final-recommendations"></a>Final Recommendations</h2>
 
-- Diversify vendor base to reduce risk
-- Optimize bulk order strategies
-- Reprice slow-moving, high-margin brands
-- Clear unsold inventory strategically
-- Improve marketing for underperforming vendors
+- Instagram Ad campaign proved out to be more beneficial for the company in terms getting more conversion/sales as compare to Google Ads .
 
 ---
 <h2><a class="anchor" id="author--contact"></a>Author & Contact</h2>
@@ -143,4 +126,4 @@ python scripts/get_vendor_summary.py
 **Gaurav Vajpayee**  
 📧 Email: gauravvajpayee99@gmail.com  
 🔗 [LinkedIn](https://www.linkedin.com/in/gaurav-vajpayee/)  
-🔗 [Portfolio](https://gauravvaj.github.io/AnalyticsPortfolio2.0/)
+🔗 [Portfolio Website](https://gauravvaj.github.io/AnalyticsPortfolio2.0/)
